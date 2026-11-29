@@ -47,7 +47,7 @@ built-in user-testing questionnaire.
 ```
 fraudsense/
 ├── backend/
-│   ├── app.py              FastAPI server (REST API)
+│   ├── main.py             FastAPI server (REST API)
 │   ├── train.py            Trains & compares the 3 models
 │   ├── predictor.py        Loads the model, runs inference
 │   ├── preprocess.py       Text cleaning (shared train + inference)
@@ -72,6 +72,30 @@ fraudsense/
 ├── run_frontend.sh
 └── README.md
 ```
+
+---
+
+## Run locally
+
+Start the backend and frontend in separate terminals from the project root:
+
+```bash
+./run_backend.sh
+```
+
+```bash
+./run_frontend.sh
+```
+
+The backend creates a local Python virtual environment, installs its
+dependencies, and trains the model only if model files are missing. The
+frontend installs locked npm dependencies when needed. Open
+<http://localhost:5173>; the API and interactive docs are available at
+<http://localhost:5000> and <http://localhost:5000/docs>.
+
+Set `VITE_API_URL` before starting the frontend to use a different backend
+origin. For local development, API requests are proxied to port 5000 by
+default.
 
 ---
 

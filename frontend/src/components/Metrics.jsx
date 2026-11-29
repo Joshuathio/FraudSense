@@ -29,7 +29,7 @@ function Skeleton() {
   return (
     <div>
       <h2 className="section-title">Performance</h2>
-      <p className="section-subtitle">Memuat metrik dari server…</p>
+      <p className="section-subtitle">Loading metrics from the server…</p>
       <div className="stat-row">
         {[0, 1, 2, 3].map((i) => (
           <div className="stat-card" key={i}>
@@ -67,8 +67,8 @@ export default function Metrics() {
         <h2 className="section-title">Performance</h2>
         <div className="banner-msg error">{error}</div>
         <p className="muted-note">
-          Pastikan model sudah dilatih dengan menjalankan{' '}
-          <code className="inline-code">python train.py</code> di folder backend.
+          Make sure the model has been trained by running{' '}
+          <code className="inline-code">python train.py</code> in the backend folder.
         </p>
       </div>
     )
@@ -81,20 +81,20 @@ export default function Metrics() {
     <div>
       <h2 className="section-title">Performance</h2>
       <p className="section-subtitle">
-        Hasil evaluasi tiga model pada {ds.test_size || '—'} data uji. Model
-        terbaik dipilih berdasarkan F1-Score.
+        Evaluation results for three models on {ds.test_size || '—'} test
+        samples. The best model is selected by F1 score.
       </p>
 
       {/* Headline stats */}
       <div className="stat-row">
         <div className="stat-card accent">
-          <div className="stat-label">Model Terbaik</div>
+          <div className="stat-label">Best Model</div>
           <div className="stat-num" style={{ fontSize: 18, marginTop: 10 }}>
             {data.best_model}
           </div>
         </div>
         <div className="stat-card">
-          <div className="stat-label">Akurasi</div>
+          <div className="stat-label">Accuracy</div>
           <div className="stat-num">{pct(best?.accuracy)}</div>
         </div>
         <div className="stat-card">
@@ -110,15 +110,15 @@ export default function Metrics() {
       {/* Model comparison table */}
       <div className="card">
         <h3 className="section-heading" style={{ marginTop: 0 }}>
-          Perbandingan Model
+          Model Comparison
         </h3>
         <div className="table-scroll">
           <table>
             <thead>
               <tr>
                 <th>Model</th>
-                <th>Akurasi</th>
-                <th>Presisi</th>
+                <th>Accuracy</th>
+                <th>Precision</th>
                 <th>Recall</th>
                 <th>F1</th>
                 <th>CV F1</th>
@@ -146,7 +146,7 @@ export default function Metrics() {
           </table>
         </div>
         <p className="muted-footnote">
-          CV F1 = rata-rata F1 dari validasi silang 5-lipat pada data latih.
+          CV F1 = mean F1 score from 5-fold cross-validation on the training data.
         </p>
       </div>
 
@@ -162,18 +162,18 @@ export default function Metrics() {
       {data.per_channel && (
         <div className="card">
           <h3 className="section-heading" style={{ marginTop: 0 }}>
-            Performa per Saluran
+            Performance by Channel
           </h3>
           <p className="muted-note" style={{ marginBottom: 14 }}>
-            Menguji kemampuan model untuk bekerja baik pada email maupun SMS.
+            Model performance on email and SMS test samples.
           </p>
           <div className="table-scroll">
             <table>
               <thead>
                 <tr>
-                  <th>Saluran</th>
-                  <th>Jumlah Uji</th>
-                  <th>Akurasi</th>
+                  <th>Channel</th>
+                  <th>Test Samples</th>
+                  <th>Accuracy</th>
                   <th>Recall</th>
                   <th>F1</th>
                 </tr>
@@ -197,31 +197,31 @@ export default function Metrics() {
       {/* Dataset summary */}
       <div className="card">
         <h3 className="section-heading" style={{ marginTop: 0 }}>
-          Ringkasan Dataset
+          Dataset Summary
         </h3>
         <div className="stat-row" style={{ marginBottom: 0 }}>
           <div className="stat-card">
             <div className="stat-label">Total Data</div>
             <div className="stat-num" style={{ fontSize: 22 }}>
-              {ds.total?.toLocaleString('id-ID') ?? '—'}
+              {ds.total?.toLocaleString('en-US') ?? '—'}
             </div>
           </div>
           <div className="stat-card">
-            <div className="stat-label">Penipuan</div>
+            <div className="stat-label">Fraud</div>
             <div className="stat-num" style={{ fontSize: 22 }}>
-              {ds.fraud?.toLocaleString('id-ID') ?? '—'}
+              {ds.fraud?.toLocaleString('en-US') ?? '—'}
             </div>
           </div>
           <div className="stat-card">
-            <div className="stat-label">Sah / Aman</div>
+            <div className="stat-label">Legitimate</div>
             <div className="stat-num" style={{ fontSize: 22 }}>
-              {ds.legit?.toLocaleString('id-ID') ?? '—'}
+              {ds.legit?.toLocaleString('en-US') ?? '—'}
             </div>
           </div>
           <div className="stat-card">
-            <div className="stat-label">Ukuran Kosakata</div>
+            <div className="stat-label">Vocabulary Size</div>
             <div className="stat-num" style={{ fontSize: 22 }}>
-              {ds.vocab_size?.toLocaleString('id-ID') ?? '—'}
+              {ds.vocab_size?.toLocaleString('en-US') ?? '—'}
             </div>
           </div>
         </div>
