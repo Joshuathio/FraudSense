@@ -35,7 +35,7 @@ export default function App() {
             <LogoMark size={30} />
             Fraud<span>Sense</span>
           </div>
-          <nav className="nav" aria-label="Navigasi utama">
+          <nav className="nav" aria-label="Main navigation">
             {TABS.map((t) => (
               <button
                 key={t.id}
@@ -58,10 +58,9 @@ export default function App() {
         >
           {online === false && (
             <div className="banner-msg error" style={{ marginBottom: 24 }}>
-              Tidak dapat terhubung ke server, atau model belum dilatih.
-              Jalankan backend dan{' '}
-              <code className="inline-code">python train.py</code> terlebih
-              dahulu.
+              Could not connect to the server, or the model is not trained. Start
+              the backend and run{' '}
+              <code className="inline-code">python train.py</code> if needed.
             </div>
           )}
           {tab === 'analyzer' && <Analyzer />}
@@ -78,7 +77,7 @@ export default function App() {
               <span>FraudSense</span>
             </div>
             <div className="footer-meta">
-              Kelompok 1 · Universitas Bina Nusantara · 2026
+              Team 1 · Bina Nusantara University · 2026
             </div>
           </div>
         </div>

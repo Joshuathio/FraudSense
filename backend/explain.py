@@ -75,15 +75,14 @@ _URL_RE = re.compile(
     re.IGNORECASE,
 )
 
-# Human-readable reason text per category (Indonesian, since the UI/data
-# is Indonesian-focused; concise and user-friendly).
+# Human-readable reason text per category.
 _CATEGORY_REASONS = {
-    "urgency": "menciptakan rasa mendesak yang berlebihan",
-    "credentials": "meminta data pribadi atau kredensial sensitif",
-    "reward": "menawarkan hadiah atau imbalan yang tidak terduga",
-    "pressure": "menggunakan bahasa yang mengancam atau menekan",
-    "money": "melibatkan uang, biaya, atau transfer dana",
-    "action": "mendorong Anda mengklik tautan atau merespons cepat",
+    "urgency": "creates an excessive sense of urgency",
+    "credentials": "requests sensitive personal information or credentials",
+    "reward": "offers an unexpected prize or reward",
+    "pressure": "uses threatening or pressuring language",
+    "money": "involves money, fees, or fund transfers",
+    "action": "encourages you to click a link or respond quickly",
 }
 
 
@@ -185,12 +184,12 @@ def build_explanation(raw_text: str, prediction: int, vectorizer=None, model=Non
             reasons.append(_CATEGORY_REASONS.get(c, c))
     if urls:
         reasons.append(
-            f"mengandung {len(urls)} tautan, sering dipakai untuk mengarahkan korban")
+            f"contains {len(urls)} link(s), which may be used to redirect recipients")
 
     if prediction == 1 and not reasons:
-        reasons.append("memiliki pola bahasa yang umum ditemukan pada pesan penipuan")
+        reasons.append("matches language patterns commonly associated with fraudulent messages")
     if prediction == 0 and not reasons:
-        reasons.append("tidak ditemukan indikator penipuan yang kuat")
+        reasons.append("no strong indicators of fraud were found")
 
     return {
         "keywords": keywords,
@@ -202,6 +201,6 @@ def build_explanation(raw_text: str, prediction: int, vectorizer=None, model=Non
 
 if __name__ == "__main__":
     import json
-    txt = ("SELAMAT! Anda pemenang undian berhadiah. Klik di sini dan verifikasi "
-           "data pribadi Anda di http://hadiah-palsu.com untuk klaim sekarang.")
+    txt = ("Congratulations! You won a prize. Click here and verify your "
+           "personal information at http://example.com to claim it now.")
     print(json.dumps(build_explanation(txt, 1), indent=2, ensure_ascii=False))

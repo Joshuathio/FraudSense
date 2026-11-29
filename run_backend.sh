@@ -5,17 +5,24 @@
 set -e
 cd "$(dirname "$0")/backend"
 
-echo "[1/3] Installing Python dependencies..."
-pip install -r requirements.txt
+PYTHON="${PYTHON:-python3}"
+VENV=".venv"
 
-# Train the model if it has not been trained yet.
+if [ ! -x "$VENV/bin/python" ]; then
+  echo "[1/3] Creating Python virtual environment..."
+  "$PYTHON" -m venv "$VENV"
+fi
+
+echo "[2/3] Installing Python dependencies..."
+"$VENV/bin/python" -m pip install -r requirements.txt
+
 if [ ! -f models/model.joblib ]; then
-  echo "[2/3] No trained model found - training now..."
-  python train.py
+  echo "[3/3] No trained model found - training now..."
+  "$VENV/bin/python" train.py
 else
-  echo "[2/3] Trained model found - skipping training."
+  echo "[3/3] Trained model found - skipping training."
   echo "      (delete backend/models/ and re-run to retrain)"
 fi
 
-echo "[3/3] Starting API on http://localhost:5000  (docs at /docs)"
-python app.py
+echo "Starting API on http://localhost:5000  (docs at /docs)"
+exec "$VENV/bin/python" main.py

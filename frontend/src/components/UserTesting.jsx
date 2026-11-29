@@ -37,7 +37,7 @@ export default function UserTesting() {
 
   async function submit() {
     if (!valid()) {
-      setError('Mohon lengkapi pertanyaan dan beri rating sebelum mengirim.')
+      setError('Please answer all required questions and select a rating before submitting.')
       return
     }
     setSubmitting(true)
@@ -51,7 +51,7 @@ export default function UserTesting() {
         comments,
         tested_message: testedMessage,
       })
-      setStatus('Terima kasih! Tanggapan Anda telah tersimpan.')
+      setStatus('Thank you! Your feedback has been saved.')
       setAgreed(null)
       setChangedMind(null)
       setRating(0)
@@ -59,7 +59,7 @@ export default function UserTesting() {
       setTestedMessage('')
       loadSummary()
     } catch (e) {
-      setError(e.message || 'Gagal mengirim tanggapan.')
+      setError(e.message || 'Could not submit your feedback.')
     } finally {
       setSubmitting(false)
     }
@@ -69,19 +69,19 @@ export default function UserTesting() {
     <div>
       <h2 className="section-title">Feedback</h2>
       <p className="section-subtitle">
-        Setelah mencoba fitur analisis, isi kuesioner singkat ini untuk menilai
-        kegunaan dan tingkat kepercayaan terhadap sistem.
+        After trying the analyzer, complete this short questionnaire to rate
+        the system's usability and your confidence in its results.
       </p>
 
       <div className="card">
         {/* Q0: which message tested */}
         <div className="q-block q-block-first">
           <div className="q-label">
-            Pesan apa yang Anda uji? <span className="q-optional">(opsional)</span>
+            Which message did you test? <span className="q-optional">(optional)</span>
           </div>
           <textarea
             style={{ minHeight: 80 }}
-            placeholder="Tempelkan pesan yang Anda uji di tab Analisis…"
+            placeholder="Paste the message you tested in the Analyzer tab…"
             value={testedMessage}
             onChange={(e) => setTestedMessage(e.target.value)}
           />
@@ -90,20 +90,20 @@ export default function UserTesting() {
         {/* Q1 */}
         <div className="q-block">
           <div className="q-label">
-            1. Apakah Anda awalnya setuju dengan klasifikasi pesan tersebut?
+            1. Did you initially agree with the message classification?
           </div>
           <div className="choice-row">
             <button
               className={`choice ${agreed === true ? 'selected' : ''}`}
               onClick={() => setAgreed(true)}
             >
-              Ya, setuju
+              Yes, I agree
             </button>
             <button
               className={`choice ${agreed === false ? 'selected' : ''}`}
               onClick={() => setAgreed(false)}
             >
-              Tidak setuju
+              No, I disagree
             </button>
           </div>
         </div>
@@ -111,20 +111,20 @@ export default function UserTesting() {
         {/* Q2 */}
         <div className="q-block">
           <div className="q-label">
-            2. Apakah Anda berubah pikiran setelah melihat hasil aplikasi?
+            2. Did you change your mind after seeing the app's result?
           </div>
           <div className="choice-row">
             <button
               className={`choice ${changedMind === true ? 'selected' : ''}`}
               onClick={() => setChangedMind(true)}
             >
-              Ya, berubah
+              Yes, I changed my mind
             </button>
             <button
               className={`choice ${changedMind === false ? 'selected' : ''}`}
               onClick={() => setChangedMind(false)}
             >
-              Tidak berubah
+              No, I did not
             </button>
           </div>
         </div>
@@ -132,7 +132,7 @@ export default function UserTesting() {
         {/* Q3: rating */}
         <div className="q-block">
           <div className="q-label">
-            3. Beri nilai keseluruhan aplikasi (1–10)
+            3. Rate the app overall (1–10)
           </div>
           <div className="rating-row">
             {Array.from({ length: 10 }, (_, i) => i + 1).map((n) => (
@@ -150,11 +150,11 @@ export default function UserTesting() {
         {/* Q4: comments */}
         <div className="q-block">
           <div className="q-label">
-            4. Masukan rinci — apa yang Anda suka, tidak suka, atau perlu
-            diperbaiki?
+            4. Additional feedback — what did you like, dislike, or think
+            should be improved?
           </div>
           <textarea
-            placeholder="Tuliskan tanggapan Anda…"
+            placeholder="Share your feedback…"
             value={comments}
             onChange={(e) => setComments(e.target.value)}
           />
@@ -168,7 +168,7 @@ export default function UserTesting() {
             disabled={submitting}
           >
             {submitting && <span className="spinner" />}
-            {submitting ? 'Mengirim…' : 'Kirim Tanggapan'}
+            {submitting ? 'Submitting…' : 'Submit Feedback'}
           </button>
         </div>
 
@@ -180,29 +180,29 @@ export default function UserTesting() {
       {summary && summary.count > 0 ? (
         <div className="card">
           <h3 className="section-heading" style={{ marginTop: 0 }}>
-            Ringkasan Hasil Pengujian
+            Feedback Summary
           </h3>
           <div className="stat-row" style={{ marginBottom: 18 }}>
             <div className="stat-card">
-              <div className="stat-label">Total Tanggapan</div>
+              <div className="stat-label">Total Responses</div>
               <div className="stat-num" style={{ fontSize: 24 }}>
                 {summary.count}
               </div>
             </div>
             <div className="stat-card">
-              <div className="stat-label">Rata-rata Nilai</div>
+              <div className="stat-label">Average Rating</div>
               <div className="stat-num" style={{ fontSize: 24 }}>
                 {summary.average_rating ?? '—'}
               </div>
             </div>
             <div className="stat-card">
-              <div className="stat-label">Berubah Pikiran</div>
+              <div className="stat-label">Changed Their Mind</div>
               <div className="stat-num" style={{ fontSize: 24 }}>
                 {summary.changed_mind_count ?? 0}
               </div>
             </div>
             <div className="stat-card">
-              <div className="stat-label">Tingkat Berubah</div>
+              <div className="stat-label">Change Rate</div>
               <div className="stat-num" style={{ fontSize: 24 }}>
                 {summary.count
                   ? `${Math.round(
@@ -221,13 +221,13 @@ export default function UserTesting() {
               .map((s, i) => (
                 <div className="feedback-item" key={i}>
                   <div className="feedback-meta">
-                    <span className="tag signal">Nilai {s.rating}/10</span>
+                    <span className="tag signal">Rating {s.rating}/10</span>
                     <span className="feedback-summary">
                       {s.agreed_with_classification
-                        ? 'Setuju dengan hasil'
-                        : 'Tidak setuju'}
+                        ? 'Agreed with result'
+                        : 'Disagreed with result'}
                       {' · '}
-                      {s.changed_mind ? 'Berubah pikiran' : 'Tetap'}
+                      {s.changed_mind ? 'Changed their mind' : 'No change'}
                     </span>
                   </div>
                   {s.comments && (
@@ -237,14 +237,13 @@ export default function UserTesting() {
               ))}
           </div>
           <p className="muted-footnote">
-            Menampilkan 5 tanggapan terbaru dari {summary.count} total.
+            Showing the 5 most recent responses out of {summary.count}.
           </p>
         </div>
       ) : (
         <div className="card">
           <div className="empty-state">
-            Belum ada tanggapan. Jadilah orang pertama yang mengisi kuesioner di
-            atas.
+            No feedback yet. Be the first to complete the questionnaire above.
           </div>
         </div>
       )}
